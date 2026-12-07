@@ -56,6 +56,29 @@ entries:
     attrs:
       order: 0
 
+  # --- Usernames -----------------------------------------------------------
+  # A username is also the user's namespace on Lore (kaguya repositories are
+  # <username>/<name>), so sign-ups follow GitHub's rule: 1 to 39 letters,
+  # digits and single hyphens, not starting or ending with a hyphen, and unique
+  # regardless of case. Every such name is a valid Lore name segment.
+  - model: authentik_policies_expression.expressionpolicy
+    id: policy-username
+    identifiers:
+      name: fleet-username
+    attrs:
+      expression: |
+        import re
+        from authentik.core.models import User
+
+        username = request.context.get("prompt_data", {}).get("username") or ""
+        if not re.fullmatch(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}", username):
+            ak_message("Use 1 to 39 letters, digits and single hyphens, not starting or ending with a hyphen.")
+            return False
+        if User.objects.filter(username__iexact=username).exists():
+            ak_message("This username is taken.")
+            return False
+        return True
+
   # --- Sign-up with email and password -------------------------------------
   - model: authentik_stages_prompt.prompt
     id: prompt-username
@@ -128,6 +151,7 @@ entries:
         - !KeyOf prompt-password-repeat
       validation_policies:
         - !KeyOf password-policy
+        - !KeyOf policy-username
   # The account exists but cannot sign in until the emailed link is opened.
   # Internal: Authentik's own user interface (settings, MFA, linked accounts)
   # refuses external users. It grants no app or admin access by itself.
@@ -251,8 +275,9 @@ entries:
                 return {"email": address, "attributes": {"verified_email": address}}
         return {}
   # Sign-up through a source. Authentik's default-source-enrollment, except
-  # that it creates internal users (see fleet-signup-write); it reuses that
-  # flow's username prompt, sign-in stage and policies.
+  # that it creates internal users (see fleet-signup-write) and checks the
+  # username (see fleet-username); it reuses that flow's username field,
+  # sign-in stage and policies.
   - model: authentik_stages_user_write.userwritestage
     id: stage-source-write
     identifiers:
@@ -260,6 +285,15 @@ entries:
     attrs:
       user_creation_mode: always_create
       user_type: internal
+  - model: authentik_stages_prompt.promptstage
+    id: stage-source-prompt
+    identifiers:
+      name: fleet-source-signup-prompt
+    attrs:
+      fields:
+        - !Find [authentik_stages_prompt.prompt, [name, default-source-enrollment-field-username]]
+      validation_policies:
+        - !KeyOf policy-username
   - model: authentik_flows.flow
     id: flow-source-signup
     identifiers:
@@ -282,13 +316,23 @@ entries:
       target: !KeyOf flow-source-signup
       order: 0
     attrs:
-      stage: !Find [authentik_stages_prompt.promptstage, [name, default-source-enrollment-prompt]]
+      stage: !KeyOf stage-source-prompt
+      # Ask for a username when either policy below passes: the source gave
+      # none, or the one it gave (the GitHub login) is not a valid, free name.
+      policy_engine_mode: any
   - model: authentik_policies.policybinding
     identifiers:
       target: !KeyOf binding-source-prompt
       policy: !Find [authentik_policies_expression.expressionpolicy, [name, default-source-enrollment-if-username]]
     attrs:
       order: 0
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf binding-source-prompt
+      policy: !KeyOf policy-username
+    attrs:
+      negate: true
+      order: 1
   - model: authentik_flows.flowstagebinding
     identifiers:
       target: !KeyOf flow-source-signup
