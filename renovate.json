@@ -28,6 +28,13 @@
       "matchUpdateTypes": ["minor", "major"],
       "automerge": false,
       "commitMessageSuffix": "[manual-deploy]"
+    },
+    {
+      "description": "loreserver (kaguya): Lore's 0.x releases, patch ones included, change server config and auth; re-check lore/local.toml.tmpl and kaguya-auth",
+      "matchPackageNames": ["ghcr.io/yaito3014/loreserver"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "automerge": false,
+      "commitMessageSuffix": "[manual-deploy]"
     }
   ],
   "customManagers": [
