@@ -41,7 +41,8 @@ services:
     volumes:
       # Postgres 18+ keeps its data in a versioned subdirectory
       # (/var/lib/postgresql/18/docker) and refuses the old .../data layout.
-      # A major upgrade is a dump and restore into a fresh volume (README).
+      # A major upgrade is a dump and restore into the new version's
+      # subdirectory, next to the old one in this volume (README).
       - postgresql:/var/lib/postgresql
     environment:
       POSTGRES_PASSWORD: ${PG_PASS}
