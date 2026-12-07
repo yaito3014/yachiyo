@@ -62,6 +62,12 @@ again whenever the file changes.
 - **GitHub:** a "GitHub" button on the login page, once the OAuth app is set
   (below). A GitHub login that matches no linked account creates a new one;
   existing users link GitHub under User settings -> Connected services.
+- **Usernames.** Both ways of signing up take GitHub's username rule: 1 to 39
+  letters, digits and single hyphens, not starting or ending with a hyphen,
+  unique regardless of case. A username is also the user's namespace for Lore
+  repositories (`<username>/<name>` on kaguya). A GitHub login that breaks the
+  rule or is taken asks for another username. Users cannot change their
+  username; an admin renaming one should keep to the rule.
 - **Verified email.** `email_verified` is true only while a user's email equals
   their `verified_email` attribute. The verification email sets it, GitHub
   sets it for a primary address GitHub verified, and an admin can set it by
