@@ -71,7 +71,7 @@ entries:
         from authentik.core.models import User
 
         username = request.context.get("prompt_data", {}).get("username") or ""
-        if not re.fullmatch(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}", username):
+        if len(username) > 39 or not re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", username):
             ak_message("Use 1 to 39 letters, digits and single hyphens, not starting or ending with a hyphen.")
             return False
         if User.objects.filter(username__iexact=username).exists():
