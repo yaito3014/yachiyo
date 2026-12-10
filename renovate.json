@@ -35,6 +35,20 @@
       "matchUpdateTypes": ["patch", "minor", "major"],
       "automerge": false,
       "commitMessageSuffix": "[manual-deploy]"
+    },
+    {
+      "description": "lore-web (kaguya): releases change sign-in and the GUI, which the nightly /healthz probe does not cover; deploy each by hand and try it",
+      "matchPackageNames": ["ghcr.io/yaito3014/lore-web"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "automerge": false,
+      "commitMessageSuffix": "[manual-deploy]"
+    },
+    {
+      "description": "memory-mcp (kaguya): releases change what chat apps can read and how they authenticate, which the nightly /healthz probe does not cover; deploy each by hand and try it",
+      "matchPackageNames": ["ghcr.io/yaito3014/memory-mcp"],
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "automerge": false,
+      "commitMessageSuffix": "[manual-deploy]"
     }
   ],
   "customManagers": [
