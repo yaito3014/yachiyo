@@ -50,6 +50,13 @@ Give each provider the scope mapping `fleet: email (verified)` (from
 [the sign-up blueprint](#sign-up)) for its `email` claim: kaguya-auth keys
 identity on the verified email, and Headscale admits users by it.
 
+memory-mcp's client is the exception: `authentik/blueprints/memory.yaml`
+creates it (application `mem`, confidential, code + PKCE, refresh tokens), with
+redirects for claude.ai and Claude Code's loopback. Its client id and secret are
+generated on first apply; copy them from the provider page into whatever
+connects (kaguya's `.env` takes only the client id). Only the `memory` group
+may authorize it.
+
 ## Sign-up
 
 `authentik/blueprints/fleet-signup.yaml` sets up self-service sign-up. Authentik
@@ -79,7 +86,8 @@ again whenever the file changes.
   external ones. That grants no app or admin access by itself.
 - **No app access by default.** New accounts can sign in to Authentik only.
   Add them to `tailnet` for Headscale (whose email allowlist still applies)
-  or `lore` for Lore; iroha's `live` needs `streamers`.
+  or `lore` for Lore; iroha's `live` needs `streamers`; kaguya's memory-mcp
+  needs `memory`, which is meant for the memory's owner alone.
 
 GitHub OAuth app: at GitHub -> Settings -> Developer settings -> OAuth Apps ->
 New OAuth App, set the homepage to `https://<ID_HOST>` and the callback URL to
