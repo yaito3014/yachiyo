@@ -38,6 +38,12 @@ entries:
         - matching_mode: strict
           url: https://claude.ai/api/mcp/auth_callback
           redirect_uri_type: authorization
+        # ChatGPT, for the one connector set up for this server. ChatGPT uses a
+        # per-connector callback because Authentik does not return the RFC 9207
+        # iss parameter; a recreated connector gets a new one.
+        - matching_mode: strict
+          url: https://chatgpt.com/connector/oauth/m7gVNaMDAfVm
+          redirect_uri_type: authorization
         # Claude Code listens on a loopback port of its choosing.
         - matching_mode: regex
           url: ^http://(localhost|127\.0\.0\.1):[0-9]+/callback$
