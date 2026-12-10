@@ -52,10 +52,10 @@ identity on the verified email, and Headscale admits users by it.
 
 memory-mcp's client is the exception: `authentik/blueprints/memory.yaml`
 creates it (application `mem`, confidential, code + PKCE, refresh tokens), with
-redirects for claude.ai and Claude Code's loopback. Its client id and secret are
-generated on first apply; copy them from the provider page into whatever
-connects (kaguya's `.env` takes only the client id). Only the `memory` group
-may authorize it.
+redirects for claude.ai, the ChatGPT connector's callback and Claude Code's
+loopback. Its client id and secret are generated on first apply; copy them from
+the provider page into whatever connects (kaguya's `.env` takes only the client
+id). Only the `memory` group may authorize it.
 
 ## Sign-up
 
