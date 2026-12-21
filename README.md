@@ -167,7 +167,9 @@ from that directory:
   up (losing the secret key invalidates sessions/tokens). The Postgres volume
   holds all users and config — include it in backups.
 - A Postgres major upgrade (a Renovate `[manual-deploy]` bump) is a dump and
-  restore. Since 18 the image keeps each major version's data in its own
+  restore. Merge it only once Authentik supports the new major version (the
+  PostgreSQL section of its configuration docs lists the range). Since 18 the
+  image keeps each major version's data in its own
   `/var/lib/postgresql/<major>/docker` inside the volume, so the new version
   starts empty next to the old data, which stays there for rollback:
 
