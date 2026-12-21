@@ -49,6 +49,12 @@
       "matchUpdateTypes": ["patch", "minor", "major"],
       "automerge": false,
       "commitMessageSuffix": "[manual-deploy]"
+    },
+    {
+      "description": "Rust crates (kaguya-auth): non-breaking updates merge on green CI and ship with the next kaguya-auth release; Cargo counts a 0.x minor bump as breaking, so those wait for review",
+      "matchManagers": ["cargo"],
+      "matchIsBreaking": false,
+      "automerge": true
     }
   ],
   "customManagers": [
